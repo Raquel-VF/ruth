@@ -3,13 +3,31 @@ footer{
 }
 
 .hero {
-    right: 300px;
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    align-items: center;
+    gap: 40px;
+    right: auto;
 }
+
+.ruth-carousel{
+    display: flex;
+    align-items: center;
+    gap: 24px;
+}
+.ruth-carousel .slider-button, .ruth-carousel .ruth-character{
+    position: static;
+    flex-shrink: 0;
+}
+
 
 /* Seção de preview do crochê */
 .croche-preview{
-    width: 600px;
-    height: 450px;
+    position: static;
+    width: min(100%, 600px);
+    height: auto;
+    padding-bottom: 20px;
 }
 
 .section-heading{
@@ -65,3 +83,14 @@ footer{
     font-size: 15px;
 
 }   
+
+
+
+@media (max-width: 400px){
+    .ruth-carousel{ gap: 8px;}
+    .product-slider{
+        flex-direction: column;
+        align-items: center;
+        margin: 20px 0;
+    }
+}
