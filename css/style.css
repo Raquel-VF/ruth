@@ -6,6 +6,11 @@
     box-sizing: border-box;
 }
 
+html{
+    width: 100%;
+    overflow-x: hidden;
+}
+
 :root{
     --cor-primary: #441151; 
     --cor-secondary: #883677;
@@ -15,33 +20,64 @@
 }
 
 body{
+    min-width: 320px;
+    width: 100%;
+    overflow-x: hidden;
     background-image: url(../assets/bg.png);
     font-family: 'Poppins', sans-serif;
+    padding-bottom: 40px;
+}
+
+/* Cabeçalho fixo*/
+.site-header{
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    z-index: 100;
 }
 
 /* Papeis rasgados dos cantos - paper-left-up - paper-right-down */
 .paper-left-up img{
     width: 150px;
-    background-repeat: no-repeat;
-    position: absolute;
+    position: fixed;
+    top: 0;
+    left: 0;
+    z-index: 102;
+    pointer-events: none;
 }
 .paper-right-down img{
     width: 150px;
-    background-repeat: no-repeat;
-    position: absolute;
-    padding-top: 214px;
+    position: fixed;
+    bottom: 0;
     right: 0;
+    z-index: 102;
+    pointer-events: none;
 }
 /* menu hamburguer para mobile */
 .menu-toggle{
     display: none;
 }
 /* Cabeçalho do site */
+main{
+    padding-top: 40px;
+}
 .main-nav{
     background-color: var(--cor-primary);
     width: 100%;
     height: 40px;    
     padding-left: 160px;
+}
+
+brain{
+    position: absolute;
+    right: 20px;
+    top: 22px;
+    transform: rotate(357deg);
+    z-index: 101;
+}
+.brain img{
+    width: 120px;
 }
 
 .main-nav a{
@@ -93,12 +129,12 @@ a.brand{
 
 /* informaçoes da ruth */
 .info-cards{
-    width: 500px;
-    height: 400px;
+   width: 500px;
+   height: 400px;
 
-    position: relative;
-    left: -105px;
-    z-index: 2;
+   position: relative;
+   left: -105px;
+   z-index: 2;
     
 }
 .info-cards h2{
@@ -267,8 +303,12 @@ figure.ruth-character img{
 footer{
     background-color: var(--cor-primary);
     width: 100%;
-    height: 40px;
-    margin-top: 67px;
+    height: 42px;
+    
+    position: fixed;
+    bottom: 0;
+    left: 0;
+    z-index: 100;
     
 }
 footer p{
@@ -287,6 +327,101 @@ footer p{
 
 
 
+
+
+/* =========================
+   TABLET
+========================= */
+
+
+/* TABLET */
+@media (max-width: 900px) {
+
+    .hero {
+        display: grid;
+        grid-template-columns: minmax(0, 500px) minmax(130px, 180px);
+        grid-template-rows: auto auto;
+        gap: 20px;
+
+        width: calc(100% - 32px);
+        max-width: 720px;
+        margin: 50px auto 0;
+    }
+
+    /* Rabiscos decorativos */
+    .hero-scribbles {
+        display: none;
+    }
+
+    /* Cards de apresentação */
+    .info-cards {
+        grid-column: 1;
+        grid-row: 1;
+
+        width: 100%;
+        height: 400px;
+
+        position: relative;
+        left: auto;
+    }
+
+    /* Ruth */
+    .ruth-character {
+        grid-column: 2;
+        grid-row: 1;
+
+        position: relative;
+        left: auto;
+        top: auto;
+
+        align-self: center;
+        justify-self: center;
+    }
+
+    .ruth-character img {
+        width: 150px;
+    }
+
+    /* Setas */
+    .slider-button{
+        top: 175px;
+        width: 38px;
+        height: 38px;
+    }
+
+    .slider-button--prev {
+        left: 500px;
+    }
+    .slider-button--next {
+        right: auto;
+        left: 700px;
+    }
+
+    /* Prévia de crochê */
+    .croche-preview {
+        grid-column: 1 / -1;
+        grid-row: 2;
+
+        position: relative;
+        left: auto;
+
+        width: min(100%, 420px);
+        height: auto;
+
+        justify-self: center;
+        padding-bottom: 20px;
+
+    }
+
+
+    .product-slider {
+        margin-bottom: 15px;
+    }
+
+    footer {
+        margin-top: 40px;
+    }
+}
 
 
 
